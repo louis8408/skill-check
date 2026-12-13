@@ -1,6 +1,6 @@
 {
-  "name": "skillcheck",
-  "version": "0.6.2",
+  "name": "@louis8408/skill-check",
+  "version": "0.6.3",
   "description": "Warns when an AI agent skill is used while out of date. Reference checker for the SKILL.md metadata.version / metadata.source convention.",
   "repository": {
     "type": "git",
@@ -12,7 +12,6 @@
   },
   "type": "module",
   "bin": {
-    "skillcheck": "bin/skill-check.mjs",
     "skill-check": "bin/skill-check.mjs"
   },
   "files": [
