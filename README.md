@@ -5,6 +5,7 @@
 [![ci](https://github.com/louis8408/skill-check/actions/workflows/ci.yml/badge.svg)](https://github.com/louis8408/skill-check/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=louis8408_skill-check&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=louis8408_skill-check)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=louis8408_skill-check&metric=coverage)](https://sonarcloud.io/summary/new_code?id=louis8408_skill-check)
+[![npm](https://img.shields.io/npm/v/@louis8408/skill-check)](https://www.npmjs.com/package/@louis8408/skill-check)
 [![HOL Trust Score](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dlouis8408%252Fskill-check%26metric%3Dtrust%26label%3DHOL%2Btrust)](https://hol.org/registry/plugins/louis-esterhuizen%2Fskill-check/trust)
 
 Know when a skill you're using is out of date.
@@ -56,6 +57,16 @@ codex plugin add skill-check@skill-check
 ```
 
 Codex runs plugin hooks only after you review them: start Codex, open `/hooks` and trust the three skill-check hooks. Codex asks again after each plugin update, because the hooks' files changed.
+
+### Check from a terminal, without installing
+
+To see which of your skills are out of date right now, without installing the plugin:
+
+```
+npx @louis8408/skill-check check
+```
+
+Add `--agent codex` for Codex's skills. This prints a one-off report; the plugin is what warns you at the moment a skill is used. More in [Try it](#try-it).
 
 ### If Node.js is missing
 
