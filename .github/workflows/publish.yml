@@ -1,6 +1,6 @@
 name: publish
 
-# Publishes the CLI to npm as "skillcheck" when a GitHub release is published.
+# Publishes the CLI to npm as "@louis8408/skill-check" when a GitHub release is published.
 # Authentication is npm trusted publishing (OIDC): no npm token is stored anywhere. The package's
 # trusted publisher on npmjs.com must name this repository and this workflow file (publish.yml),
 # and allow `npm publish`. npm adds a provenance statement linking the package to this run.

@@ -1,5 +1,6 @@
-// What `npm publish` ships. The npm name "skill-check" belongs to an unrelated project, so this
-// one is published as "skillcheck"; the command keeps both names. The package holds only the CLI:
+// What `npm publish` ships. The npm name "skill-check" belongs to an unrelated project (and npm
+// refuses look-alikes such as "skillcheck"), so this one is published under the author's scope as
+// "@louis8408/skill-check"; the command is still `skill-check`. The package holds only the CLI:
 // the prebuilt bundle, its entry point and the legal files, never sources or tests.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -41,8 +42,8 @@ function packedFiles(): string[] {
 }
 
 describe('npm package', () => {
-  it('is published as "skillcheck", publicly and with provenance', () => {
-    expect(pkg.name).toBe('skillcheck');
+  it('is published as "@louis8408/skill-check", publicly and with provenance', () => {
+    expect(pkg.name).toBe('@louis8408/skill-check');
     expect(pkg.publishConfig).toEqual({ access: 'public', provenance: true });
   });
 
@@ -50,8 +51,8 @@ describe('npm package', () => {
     expect(pkg.repository?.url).toBe('git+https://github.com/louis8408/skill-check.git');
   });
 
-  it('runs as both `skillcheck` (what npx picks) and `skill-check`, from an entry point that exists', () => {
-    expect(pkg.bin).toEqual({ skillcheck: 'bin/skill-check.mjs', 'skill-check': 'bin/skill-check.mjs' });
+  it('runs as `skill-check`, the unscoped package name that npx picks, from an entry point that exists', () => {
+    expect(pkg.bin).toEqual({ 'skill-check': 'bin/skill-check.mjs' });
     expect(existsSync(join(ROOT, 'bin', 'skill-check.mjs'))).toBe(true);
   });
 

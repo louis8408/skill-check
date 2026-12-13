@@ -84,14 +84,14 @@ Start Claude Code and say "hello skill". You should see the out-of-date warning.
 
 For Codex, put the copy in `~/.agents/skills/hello-skill/` instead, start Codex and type `$hello-skill`.
 
-Check everything at once from a terminal. The CLI is on npm as [`skillcheck`](https://www.npmjs.com/package/skillcheck) (the name `skill-check` there is an unrelated project), so nothing needs installing. Add `--agent codex` to see Codex's skills:
+Check everything at once from a terminal. The CLI is on npm as [`@louis8408/skill-check`](https://www.npmjs.com/package/@louis8408/skill-check) (the unscoped name `skill-check` there is an unrelated project), so nothing needs installing. Add `--agent codex` to see Codex's skills:
 
 ```
-npx skillcheck check --cwd path/to/project
-npx skillcheck check --agent codex --cwd path/to/project
+npx @louis8408/skill-check check --cwd path/to/project
+npx @louis8408/skill-check check --agent codex --cwd path/to/project
 ```
 
-Installed globally (`npm install -g skillcheck`), the command is available as both `skillcheck` and `skill-check`. From a clone, run `node plugin/dist/cli.js check`.
+Installed globally (`npm install -g @louis8408/skill-check`), the command is `skill-check`. From a clone, run `node plugin/dist/cli.js check`.
 
 ```
 hello-skill (personal)           outdated  1.0.0 -> 1.1.0  Update it from https://github.com/louis8408/skill-check/tree/main/examples/hello-skill.
